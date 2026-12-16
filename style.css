@@ -1,304 +1,375 @@
+/* ธีมดำ-แดง: เปลี่ยนสีทั้งเว็บได้จากตัวแปรชุดนี้ */
 :root {
-  --bg: #000;
-  --text: #fff;
-  --muted: rgba(255, 255, 255, 0.68);
-  --line: rgba(255, 255, 255, 0.12);
-  --panel: rgba(255, 255, 255, 0.05);
-  /* สีเดียวกับเว็บ ref */
-  --red: #ff0000;
-  --green: #00ff00;
-  --yellow: #ffff00;
+  --ink: #f5f5f5;
+  --muted: #b8b8b8;
+  --soft: #9a9a9a;
+  --accent: #ff3b3b;
+  --accent-soft: #ff7a7a;
+  --kicker: #ef6b6b;
+  --line: rgba(255, 70, 70, 0.16);
+  --card: rgba(18, 18, 18, 0.94);
+  --card-border: rgba(255, 60, 60, 0.16);
+  --card-head: linear-gradient(120deg, #1d0d0e, #2b0c10);
+  --chip: #2a1113;
+  --chip-ink: #ff8a8a;
+  --hover: #2a1416;
+  --shadow: 0 25px 65px rgba(0, 0, 0, 0.5);
+  /* สีบทลงโทษ */
+  --green: #86efac;
+  --yellow: #fde68a;
+  --red: #ff6b6b;
+  --mali: "Mali", "Noto Sans Thai", sans-serif;
 }
 
 * { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 96px;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 300 17px/1.75 "IBM Plex Sans Thai Looped", sans-serif;
+  color: var(--ink);
+  font: 400 17px/1.8 "Noto Sans Thai", sans-serif;
+  background:
+    radial-gradient(circle at 9% 16%, rgba(255, 30, 30, 0.1), transparent 23%),
+    radial-gradient(circle at 91% 22%, rgba(255, 30, 30, 0.07), transparent 24%),
+    linear-gradient(145deg, #060606, #0f0f0f 50%, #080808);
+  background-color: #080808;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; text-decoration: none; }
 
-/* ---------- แถบบน ---------- */
+/* ---------- แถบบนแบบลอย ---------- */
 .topbar {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 40;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  height: 56px;
-  padding: 0 16px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  width: min(1240px, calc(100% - 32px));
+  height: 60px;
+  margin: 12px auto 0;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(16, 16, 16, 0.85);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 
-.brand {
-  font: 700 17px/1 "Bai Jamjuree", sans-serif;
-  letter-spacing: 0.14em;
-}
+.brand { font: 700 20px/1 var(--mali); letter-spacing: 0.03em; white-space: nowrap; }
 
-.menu-btn {
-  display: none;
-  width: 40px;
-  height: 40px;
-  margin-left: -8px;
-  font-size: 22px;
-  color: var(--text);
-  background: none;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-}
+.brand span { color: var(--accent); }
 
-.menu-btn:hover { background: var(--panel); }
+.topnav { display: flex; gap: 4px; }
 
-/* ---------- แถบเมนูด้านซ้าย ---------- */
-.layout {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-}
-
-.sidebar {
-  position: sticky;
-  top: 56px;
-  align-self: start;
-  height: calc(100vh - 56px);
-  overflow-y: auto;
-  padding: 24px 12px 32px;
-  background: var(--bg);
-  border-right: 1px solid var(--line);
-}
-
-#nav { display: flex; flex-direction: column; gap: 2px; }
-
-#nav a {
-  display: block;
-  padding: 7px 12px;
-  border-radius: 6px;
-  color: var(--muted);
+.topnav a {
+  padding: 9px 14px;
+  border-radius: 12px;
+  color: #c4c4c4;
+  font: 700 14px/1 var(--mali);
+  white-space: nowrap;
   transition: color 0.15s, background 0.15s;
 }
 
-#nav a:hover { color: var(--text); background: var(--panel); }
+.topnav a:hover { color: #fff; background: var(--hover); }
 
-#nav a.active {
-  color: var(--text);
-  background: rgba(255, 0, 0, 0.12);
-  box-shadow: inset 3px 0 0 var(--red);
+.page {
+  width: min(1240px, calc(100% - 32px));
+  margin: 32px auto 0;
+  padding-bottom: 80px;
 }
 
+/* ---------- การ์ดหัวเรื่อง ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(32px, 6vw, 72px);
+  border: 7px solid var(--card-border);
+  border-radius: 48px;
+  background: linear-gradient(120deg, #1a0b0c, #140909 62%, #2d0a0e);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.28;
+  background-image:
+    radial-gradient(circle, rgba(255, 80, 80, 0.5) 1.5px, transparent 1.7px),
+    linear-gradient(125deg, transparent 62%, rgba(255, 90, 90, 0.25) 62% 72%, transparent 72%);
+  background-size: 25px 25px, auto;
+}
+
+.spark { position: absolute; z-index: -1; border-radius: 50%; }
+
+.spark-one { top: -110px; right: 220px; width: 310px; height: 310px; background: rgba(255, 40, 40, 0.16); }
+
+.spark-two { right: -90px; bottom: -140px; width: 330px; height: 330px; background: rgba(200, 0, 30, 0.22); }
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-family: var(--mali);
+  font-size: 0.58em;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- เลย์เอาต์ สารบัญซ้าย + เนื้อหา ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.toc {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 5px solid var(--card-border);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-head svg { flex: none; color: var(--accent); }
+
+.toc-head div { display: grid; gap: 2px; }
+
+.toc-head small { color: var(--kicker); font: 700 10px/1.2 var(--mali); letter-spacing: 0.13em; }
+
+.toc-head strong { color: var(--ink); font: 700 16px/1.3 var(--mali); }
+
+#nav { display: grid; gap: 3px; margin-top: 12px; }
+
+#nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: #c4c4c4;
+  font: 700 14px/1.45 var(--mali);
+  transition: color 0.15s, background 0.15s, transform 0.15s;
+}
+
+#nav a:hover { color: #fff; background: var(--hover); transform: translateX(3px); }
+
+#nav a.active { color: #fff; background: var(--hover); box-shadow: inset 3px 0 0 var(--accent); }
+
+#nav a span { flex: none; min-width: 22px; color: var(--accent-soft); font-size: 11px; }
+
 #nav .nav-part {
-  margin-top: 18px;
-  font: 700 13px/1.4 "Bai Jamjuree", sans-serif;
-  letter-spacing: 0.1em;
-  color: var(--text);
+  min-height: 0;
+  margin-top: 14px;
+  padding: 6px 10px;
+  color: var(--kicker);
+  font-size: 11px;
+  letter-spacing: 0.13em;
 }
 
 #nav .nav-part:first-child { margin-top: 0; }
 
-#nav .nav-sec { padding-left: 20px; font-size: 14px; line-height: 1.5; }
-
-.scrim { display: none; }
-
-main { padding-bottom: 64px; }
-
-/* ---------- ส่วนหัว ---------- */
-.hero {
-  padding: 64px 16px 40px;
-  text-align: center;
+.toc-foot {
+  margin: 14px 0 0;
+  padding: 12px 8px 0;
+  color: var(--soft);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.kicker {
-  margin: 0;
-  font: 500 14px/1 "Bai Jamjuree", sans-serif;
-  letter-spacing: 0.35em;
-  color: var(--muted);
-}
+/* ---------- ภาค (สภา / สตอรี่ / โทษวินัย) ---------- */
+.part + .part { margin-top: 44px; }
 
-.hero-title,
-.part-title {
-  margin: 0;
-  font-family: "Caveat", cursive;
-  font-weight: 700;
-  line-height: 0.95;
-  color: var(--red);
-}
-
-.hero-title { font-size: clamp(56px, 12vw, 120px); margin-top: 12px; }
-
-.hero-sub { margin: 16px 0 0; font-size: 20px; }
-
-.legend {
+.part-intro {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 24px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 15px;
-  font-weight: 400;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding: 4px 6px;
 }
 
-/* ---------- ภาค (สภา / สตอรี่) ---------- */
-.part {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 48px 16px 24px;
-}
+.part-intro small { color: var(--kicker); font: 700 11px/1 var(--mali); letter-spacing: 0.12em; }
 
-.part-head {
-  text-align: center;
-  padding-bottom: 8px;
-}
-
-.part-title { font-size: clamp(48px, 9vw, 88px); }
-
-.part-sub {
+.part-intro h2 {
   margin: 8px 0 0;
-  font: 500 20px/1.5 "Bai Jamjuree", sans-serif;
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
-.toc {
+.part-intro p { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
+
+/* ---------- การ์ดหมวดกฎ ---------- */
+.card {
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 5px solid var(--card-border);
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.card-head {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 20px;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 25px 26px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card-head);
 }
 
-.chip {
-  padding: 4px 14px;
-  font-size: 15px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-  transition: border-color 0.15s;
+.badge {
+  display: grid;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  color: var(--chip-ink);
+  border: 3px solid rgba(255, 120, 120, 0.2);
+  border-radius: 17px;
+  background: var(--chip);
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.35);
+  font: 700 16px/1 var(--mali);
 }
 
-.chip:hover { border-color: var(--text); }
+.card-head small { color: var(--kicker); font: 700 10px/1.2 var(--mali); letter-spacing: 0.13em; }
 
-/* ---------- หมวดกฎ ---------- */
-.rules { margin-top: 40px; }
+.card-head h3 { margin: 4px 0 0; font-size: 23px; font-weight: 600; line-height: 1.5; }
 
-.rules h3 {
-  margin: 0;
-  padding-bottom: 10px;
-  font: 700 22px/1.4 "Bai Jamjuree", sans-serif;
-  border-bottom: 2px solid var(--red);
-}
+.card-head p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
 
-.rules .num { color: var(--red); }
-
-.rules ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+.rules-list { margin: 0; padding: 10px 24px; list-style: none; }
 
 .rule {
   display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 4px;
+  border-bottom: 1px dashed rgba(255, 90, 90, 0.15);
 }
+
+.rule:last-child { border-bottom: 0; }
 
 .code {
-  align-self: start;
   justify-self: start;
-  margin-top: 3px;
-  padding: 2px 10px;
-  font: 600 14px/1.6 "Bai Jamjuree", sans-serif;
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 10px;
+  color: var(--chip-ink);
+  border-radius: 12px;
+  background: var(--chip);
+  font: 700 12px/1 var(--mali);
   white-space: nowrap;
+}
+
+.rule h4 { margin: 2px 0 0; font: 700 17px/1.5 var(--mali); }
+
+.text { margin: 2px 0 0; }
+
+.rule h4 + .text { margin-top: 6px; color: #e2e2e2; }
+
+.note { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+.note b { margin-right: 6px; color: var(--soft); font: 700 13px/1 var(--mali); }
+
+/* ---------- บทลงโทษ (pill) ---------- */
+.penalty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.penalty-label { margin-right: 2px; color: var(--soft); font: 700 13px/1 var(--mali); }
+
+.plus { color: var(--soft); font-weight: 700; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
+  border-radius: 999px;
+  background: rgba(40, 20, 20, 0.9);
+  font: 700 13px/1.45 var(--mali);
 }
 
-.text { margin: 0; }
-
-.penalty { margin: 6px 0 0; font-weight: 400; }
-
-.plus { margin: 0 8px; color: var(--muted); }
-
-.note {
-  margin: 8px 0 0;
-  padding-left: 12px;
-  font-size: 15px;
-  color: var(--muted);
-  border-left: 2px solid var(--line);
-}
-
-/* ---------- โทษวินัย ---------- */
-.intro { margin-top: 24px; text-align: center; }
-
-.intro p { margin: 0; }
-
-.levels {
-  display: grid;
-  gap: 16px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.level {
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--red);
-  border-radius: 8px;
-  background: var(--panel);
-}
-
-.level h3 { margin: 0 0 6px; font: 700 20px/1.4 "Bai Jamjuree", sans-serif; }
-
-.level p { margin: 0; }
-
-.level .judge { margin-top: 8px; font-size: 15px; color: var(--muted); }
-
-/* สีบทลงโทษ */
 .green { color: var(--green); }
 .yellow { color: var(--yellow); }
 .red { color: var(--red); }
 
-/* จอเล็ก: เมนูซ้ายกลายเป็นลิ้นชักเปิดด้วยปุ่ม ☰ */
-@media (max-width: 959px) {
-  .layout { display: block; }
-  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+.pill.green { border-color: rgba(134, 239, 172, 0.2); background: rgba(22, 101, 52, 0.32); }
+.pill.yellow { border-color: rgba(253, 230, 138, 0.22); background: rgba(113, 89, 16, 0.42); }
+.pill.red { border-color: rgba(255, 90, 90, 0.25); background: rgba(120, 12, 22, 0.45); }
 
-  .sidebar {
-    position: fixed;
-    top: 56px;
-    bottom: 0;
-    left: 0;
-    z-index: 30;
-    width: min(300px, 85vw);
-    height: auto;
-    transform: translateX(-100%);
-    transition: transform 0.2s ease;
-  }
+/* ---------- จอกลาง: สารบัญขึ้นไปอยู่ด้านบน ---------- */
+@media (max-width: 1000px) {
+  .hero { text-align: center; }
 
-  .menu-open .sidebar { transform: none; }
-
-  .menu-open .scrim {
-    display: block;
-    position: fixed;
-    inset: 56px 0 0 0;
-    z-index: 20;
-    background: rgba(0, 0, 0, 0.6);
-  }
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: none; }
+  #nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #nav .nav-part { grid-column: 1 / -1; }
 }
 
-@media (max-width: 560px) {
-  body { font-size: 16px; }
-  .rule { grid-template-columns: 1fr; gap: 6px; }
+/* ---------- มือถือ ---------- */
+@media (max-width: 600px) {
+  body { font-size: 16.5px; }
+
+  .topbar { padding: 0 10px 0 16px; }
+  .brand { font-size: 17px; }
+  .topnav a { padding: 8px 8px; font-size: 13px; }
+
+  .hero { border-width: 4px; border-radius: 32px; padding: 34px 20px; }
+  .hero h1 { font-size: clamp(44px, 13vw, 64px); }
+
+  #nav { grid-template-columns: 1fr; }
+
+  .part-intro { display: block; }
+  .part-intro p { margin-top: 8px; text-align: left; }
+
+  .card { border-width: 4px; border-radius: 25px; }
+  .card-head { gap: 14px; padding: 20px; }
+  .card-head h3 { font-size: 20px; }
+  .badge { width: 44px; height: 44px; border-radius: 15px; }
+  .rules-list { padding: 6px 16px; }
+  .rule { grid-template-columns: 1fr; gap: 8px; }
 }

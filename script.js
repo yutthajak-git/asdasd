@@ -7,7 +7,7 @@ const RULEBOOK = [
     subtitle: "กฎระเบียบและข้อบังคับสภา",
     sections: [
       {
-        icon: "📌", num: "1.1", title: "อำนาจหน้าที่และความเป็นกลางสภา",
+        icon: "📌", num: "01", title: "อำนาจหน้าที่และความเป็นกลางสภา",
         rules: [
           { code: "สภา-01", text: "การตัดสินจากสภาถือเป็นที่สิ้นสุด (หากฝ่าฝืนไม่ทำตาม มีโทษตามกฎคว่ำบาตร)" },
           { code: "สภา-02", text: "บทลงโทษต่าง ๆ ของสภาจะผ่านการดุลพินิจของสภา และสามารถลงโทษได้ตามเห็นสมควรในแต่ละเคสนั้น ๆ" },
@@ -22,7 +22,7 @@ const RULEBOOK = [
         ],
       },
       {
-        icon: "📌", num: "1.2", title: "คุณสมบัติ วินัย และภาพลักษณ์สภา",
+        icon: "📌", num: "02", title: "คุณสมบัติ วินัย และภาพลักษณ์สภา",
         rules: [
           { code: "สภา-05", text: "สภาจะต้องใส่แท็กหน้าชื่อ ทั้ง Steam และ Discord ตัวอย่าง : [CCBC]", penalty: "ค่าปรับ 💵 300,000 / คน" },
           { code: "สภา-08", text: "สภาต้องมีอายุ 18 ปี ขึ้นไป ต่ำกว่าพิจารณาจากวุฒิภาวะ" },
@@ -34,7 +34,7 @@ const RULEBOOK = [
         ],
       },
       {
-        icon: "📌", num: "1.3", title: "เวลาทำการ การเข้าเวร และการลงเวลา",
+        icon: "📌", num: "03", title: "เวลาทำการ การเข้าเวร และการลงเวลา",
         rules: [
           { code: "สภา-13", text: "สภาทุกคนต้องเข้าเวรในช่วงเวลา 18.30 - 00.00 น. หรือมีธุระข้างนอกต้องแจ้งห้องลาเท่านั้น" },
           { code: "สภา-14", text: "สภาจะเปิดให้บริการและเจรจาสตอรี่ในช่วงเวลา 19.00 - 23.30 น. เท่านั้นทุกกรณี หากมีเรื่องอื่นสามารถแจ้งเพื่อดำเนินการในวันถัดไป" },
@@ -49,7 +49,7 @@ const RULEBOOK = [
         ],
       },
       {
-        icon: "📌", num: "1.4", title: "การใช้อุปกรณ์ ยานพาหนะ และทรัพย์สินสภา",
+        icon: "📌", num: "04", title: "การใช้ทรัพย์สินสภาและข้อห้าม",
         rules: [
           { code: "สภา-15", text: "สภาทุกคนต้องสวมเครื่องแต่งกายสภา ตลอดระยะเวลาที่เข้าเวร เมื่อสิ้นสุดเวลาทำการสภาจะต้องถอดเครื่องแบบออก", penalty: "ค่าปรับ 💵 200,000 / คน" },
           { code: "สภา-16", text: "สภาทุกคนต้องสวมเครื่องแต่งกายสภา และจะต้องใส่ปลอกแขนสภาทุกครั้งตลอดระยะเวลาที่เข้าเวร", penalty: "ค่าปรับ 💵 200,000 / คน" },
@@ -76,7 +76,7 @@ const RULEBOOK = [
     subtitle: "กฎและข้อบังคับสตอรี่",
     sections: [
       {
-        icon: "⚔️", num: "2.1", title: "การซื้อเรื่อง การเปิดสตอรี่ และทำสัญญา",
+        icon: "⚔️", num: "06", title: "การซื้อเรื่อง การเปิดสตอรี่ และทำสัญญา",
         rules: [
           { code: "สตอรี่-01", text: "การเล่นสตอรี่จะเล่นได้แค่รูปแบบนับไฟต์เท่านั้น" },
           { code: "สตอรี่-02", text: "สามารถซื้อเรื่องได้ภายใน 1 วัน หากเกินระยะเวลาที่กำหนดจะไม่สามารถนำเรื่องนั้นมาซื้อเรื่องได้", note: "ระยะเวลาไม่เกิน 24 ชม." },
@@ -89,7 +89,7 @@ const RULEBOOK = [
         ],
       },
       {
-        icon: "🛡️", num: "2.2", title: "ระบบความคุ้มครอง Protect Status",
+        icon: "🛡️", num: "07", title: "ระบบความคุ้มครอง (Protect)",
         rules: [
           { code: "สตอรี่-03", text: "ไม่สามารถมีสตอรี่ซ้อนได้ทุกกรณี", penalty: "ค่าปรับ 💵 1,000,000 IC / ครั้ง", note: "หากมีการตอบรับสตอรี่ หรือ ตอบโต้ขณะมีสตอรี่ หลังจบจะไม่ได้รับ Protect" },
           { code: "สตอรี่-04", text: "หากโดนหาเรื่องแก๊งหรือครอบครัวเรา ไม่พร้อมที่จะเล่น ห้ามมีการสวนไม่ว่าจะด้วยวาจา พฤติกรรม หรือท่าทาง โดยเด็ดขาด" },
@@ -100,7 +100,7 @@ const RULEBOOK = [
         ],
       },
       {
-        icon: "🥊", num: "2.3", title: "กฎการแข่งขันและการปะทะ (Combat & Match Rules)",
+        icon: "🥊", num: "08", title: "กฎการเล่นสตอรี่",
         rules: [
           { code: "สตอรี่-08", text: "ในระหว่างมีสตอรี่ที่อยู่ภายใต้สภาผู้เล่นต้องสวมใส่ชุดเเก๊งที่ชัดเจนเเละเหมือนกันทั้งเเก๊งตลอดเวลา จนกว่าสตอรี่จะสิ้นสุด", penalty: "ค่าปรับ 💵 1,000,000 IC / คน" },
           { code: "สตอรี่-09", text: "ในกรณีที่แก๊งดำเนินการเล่นสตอรี่ผ่านระบบสภา เเละ ไม่เข้าประเทศตามจำนวนขั้นต่ำจะมีโทษจากสภา", penalty: "โดนปรับแพ้ ❌ + จ่ายค่าสินสงคราม x2", note: "ขั้นต่ำ 10 คน หรือ 50% ของสมาชิกแก๊ง" },
@@ -114,7 +114,7 @@ const RULEBOOK = [
         ],
       },
       {
-        icon: "📋", num: "2.4", title: "ประชาชน บุคคลภายนอก หลักฐาน และการยอมความ",
+        icon: "📋", num: "09", title: "ประชาชน บุคคลภายนอก หลักฐาน และการยอมความ",
         rules: [
           { code: "สตอรี่-07", text: "ห้ามประชาชนมีเรื่องกับเเก๊งทุกกรณี หากมีการปะทะกันสภาจะไม่ช่วยเหลือประชาชนทุกกรณี", note: "ประชาชนรวมกลุ่มกันได้ไม่เกิน 10 คนต่อกลุ่ม" },
           { code: "สตอรี่-10", text: "การเเจ้งหลังจบสตอรี่สามารถแจ้งใบได้ [ตามกฎประเทศ]" },
@@ -128,7 +128,7 @@ const RULEBOOK = [
   },
 ];
 
-// สีบทลงโทษแบบเดียวกับ ref: เขียว = ค่าปรับ, เหลือง = ใบเหลือง, แดง = รีตัว / ปลด / ปรับแพ้
+// สีบทลงโทษ: เขียว = ค่าปรับ, เหลือง = ใบเหลือง, แดง = รีตัว / ปลด / ปรับแพ้
 const PENALTY_COLORS = [
   [/รีตัว|ปลด|แพ้|ยุติ/, "red"],
   [/ใบเหลือง/, "yellow"],
@@ -137,13 +137,14 @@ const PENALTY_COLORS = [
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const sectionId = (s) => "sec-" + s.num.replace(".", "-");
+const countRules = (sections) => sections.reduce((n, s) => n + s.rules.length, 0);
 
 function renderPenalty(penalty) {
   return penalty
     .split(" + ")
     .map((p) => {
       const color = PENALTY_COLORS.find(([re]) => re.test(p))?.[1] ?? "";
-      return `<span class="pen ${color}">${esc(p)}</span>`;
+      return `<span class="pill ${color}">${esc(p)}</span>`;
     })
     .join('<span class="plus">+</span>');
 }
@@ -154,8 +155,8 @@ function renderRule(r) {
       <span class="code">${esc(r.code)}</span>
       <div>
         <p class="text">${esc(r.text)}</p>
-        ${r.penalty ? `<p class="penalty">บทลงโทษ : ${renderPenalty(r.penalty)}</p>` : ""}
-        ${r.note ? `<p class="note">หมายเหตุ : ${esc(r.note)}</p>` : ""}
+        ${r.penalty ? `<div class="penalty"><span class="penalty-label">บทลงโทษ</span>${renderPenalty(r.penalty)}</div>` : ""}
+        ${r.note ? `<p class="note"><b>หมายเหตุ</b>${esc(r.note)}</p>` : ""}
       </div>
     </li>`;
 }
@@ -163,20 +164,27 @@ function renderRule(r) {
 function renderPart(part) {
   return `
     <section class="part" id="${part.id}">
-      <header class="part-head">
-        <h2 class="part-title">${esc(part.title)}</h2>
-        <p class="part-sub">${esc(part.subtitle)}</p>
-        <nav class="toc">
-          ${part.sections.map((s) => `<a class="chip" href="#${sectionId(s)}">${s.num} ${esc(s.title)}</a>`).join("")}
-        </nav>
-      </header>
+      <div class="part-intro">
+        <div>
+          <small>${esc(part.title)}</small>
+          <h2>${esc(part.subtitle)}</h2>
+        </div>
+        <p>${part.sections.length} หมวด · ${countRules(part.sections)} ข้อ</p>
+      </div>
       ${part.sections
         .map(
           (s) => `
-        <section class="rules" id="${sectionId(s)}">
-          <h3>${s.icon} <span class="num">${s.num}</span> ${esc(s.title)}</h3>
-          <ol>${s.rules.map(renderRule).join("")}</ol>
-        </section>`
+        <article class="card" id="${sectionId(s)}">
+          <header class="card-head">
+            <span class="badge">${s.num}</span>
+            <div>
+              <small>${esc(part.title)}</small>
+              <h3>${esc(s.title)}</h3>
+              <p>${s.rules.length} ข้อ</p>
+            </div>
+          </header>
+          <ol class="rules-list">${s.rules.map(renderRule).join("")}</ol>
+        </article>`
         )
         .join("")}
     </section>`;
@@ -188,20 +196,23 @@ nav.insertAdjacentHTML(
   RULEBOOK.map(
     (p) => `
     <a class="nav-part" href="#${p.id}">${esc(p.title)}</a>
-    ${p.sections.map((s) => `<a class="nav-sec" href="#${sectionId(s)}">${s.num} ${esc(s.title)}</a>`).join("")}`
+    ${p.sections.map((s) => `<a class="nav-sec" href="#${sectionId(s)}"><span>${s.num}</span>${esc(s.title)}</a>`).join("")}`
   ).join("")
 );
 document.getElementById("rulebook").innerHTML = RULEBOOK.map(renderPart).join("");
-document.getElementById("total").textContent = RULEBOOK.flatMap((p) => p.sections).reduce((n, s) => n + s.rules.length, 0);
 
-// ไฮไลต์เมนูซ้ายตามหัวข้อที่กำลังอ่านอยู่
+const total = countRules(RULEBOOK.flatMap((p) => p.sections));
+const levels = document.querySelectorAll("#discipline .rule").length;
+document.getElementById("tocFoot").textContent = `รวม ${total} ข้อ · โทษวินัย ${levels} ขั้น`;
+
+// ไฮไลต์สารบัญตามหัวข้อที่กำลังอ่านอยู่
 const links = [...nav.querySelectorAll("a")];
 const targets = links.map((a) => document.querySelector(a.getAttribute("href")));
 
 function updateActive() {
   let current = 0;
   targets.forEach((t, i) => {
-    if (t.getBoundingClientRect().top <= 120) current = i;
+    if (t.getBoundingClientRect().top <= 130) current = i;
   });
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = links.length - 1;
   links.forEach((a, i) => a.classList.toggle("active", i === current));
@@ -209,14 +220,3 @@ function updateActive() {
 
 addEventListener("scroll", updateActive, { passive: true });
 updateActive();
-
-// จอเล็ก: ปุ่ม ☰ เปิด/ปิดเมนูซ้าย
-const menuBtn = document.getElementById("menuBtn");
-const setMenu = (open) => {
-  document.body.classList.toggle("menu-open", open);
-  menuBtn.setAttribute("aria-expanded", open);
-};
-
-menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
-document.getElementById("scrim").addEventListener("click", () => setMenu(false));
-nav.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
