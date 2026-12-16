@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEAR CITY - กฎสภาและกฎสตอรี่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;700&family=Caveat:wght@700&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="เมนู" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a class="brand" href="#top">BEAR CITY</a>
+  </header>
+
+  <div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav id="nav">
+      <a class="nav-part" href="#discipline">DISCIPLINE</a>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="top">
+    <section class="hero">
+      <p class="kicker">BEAR CITY</p>
+      <h1 class="hero-title">MASTER RULEBOOK</h1>
+      <p class="hero-sub">ประมวลกฎสภาและกฎสตอรี่ รวม <span id="total"></span> ข้อ</p>
+      <ul class="legend">
+        <li class="green">ค่าปรับ 💵</li>
+        <li class="yellow">ใบเหลือง 🟨</li>
+        <li class="red">รีตัว / ปลดออก / ปรับแพ้</li>
+      </ul>
+    </section>
+
+    <div id="rulebook"></div>
+
+    <section class="part" id="discipline">
+      <header class="part-head">
+        <h2 class="part-title">DISCIPLINE</h2>
+        <p class="part-sub">โทษวินัยตามขั้น</p>
+      </header>
+
+      <div class="intro">
+        <p>การกระทำความผิดครั้งแรก จะเป็นการตักเตือนด้วยวาจา หรือ ลายลักษณ์อักษร</p>
+        <p>หากตักเตือนแล้วมีการกระทำความผิด ซ้ำ จะถูกโทษวินัยตามขั้น</p>
+      </div>
+
+      <ol class="levels">
+        <li class="level">
+          <h3>โทษวินัยขั้น <span class="red">1</span></h3>
+          <p>มาตรการลงโทษ ขั้นที่ 1 : บำเพ็ญ 60 ไม้ หรือ <span class="green">ปรับ 500,000.- IC</span> (ขึ้นอยู่กับการกระทำความผิด)</p>
+          <p class="judge">ขึ้นอยู่กับดุลพินิจของ ประธานสภา / รอง.ประธานสภา หรือ ADMIN</p>
+        </li>
+        <li class="level">
+          <h3>โทษวินัยขั้น <span class="red">2</span></h3>
+          <p>มาตรการลงโทษ ขั้นที่ 2 : บำเพ็ญ (ขึ้นอยู่กับการกระทำความผิดขั้นต่ำ 120ไม้) <span class="green">ปรับ 1,000,000.- IC</span> (ขึ้นอยู่กับการกระทำความผิด)</p>
+          <p class="judge">ขึ้นอยู่กับดุลพินิจของ ประธานสภา / รอง.ประธานสภา หรือ ADMIN</p>
+        </li>
+        <li class="level">
+          <h3>โทษวินัยขั้น <span class="red">3</span></h3>
+          <p>มาตรการลงโทษ ขั้นที่ 3 : <span class="red">ปลดออกจากหน่วยงานทันที</span> (หากเป็นสภาไม่ครบ 1เดือน นับจากวันเเรกที่เริ่มเข้าเวร และถูกปลดออกด้วยการกระทำความผิด ต้องโดน<span class="red">รีตัว</span>)</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
