@@ -155,7 +155,7 @@ function renderRule(r) {
       <div>
         <p class="text">${esc(r.text)}</p>
         ${r.penalty ? `<div class="penalty"><span class="penalty-label">บทลงโทษ</span>${renderPenalty(r.penalty)}</div>` : ""}
-        ${r.note ? `<p class="note"><b>หมายเหตุ</b>${esc(r.note)}</p>` : ""}
+        ${r.note ? `<div class="note-box"><span class="note-label">หมายเหตุ</span><span>${esc(r.note)}</span></div>` : ""}
       </div>
     </li>`;
 }
